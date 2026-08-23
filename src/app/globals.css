@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --color-paper: #faf6ec;
+  --color-surface: #f1e9d8;
+  --color-ink: #231b16;
+  --color-ink-2: #453832;
+  --color-muted: #786a5f;
+  --color-line: rgba(35, 27, 22, 0.14);
+  --color-line-soft: rgba(35, 27, 22, 0.08);
+
+  --color-primary: #7a2a2a;
+  --color-primary-light: #9c3d3d;
+  --color-accent: #26406b;
+  --color-accent-light: #3f5c8f;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-surface: var(--color-surface);
+  --color-ink: var(--color-ink);
+  --color-ink-2: var(--color-ink-2);
+  --color-muted: var(--color-muted);
+  --color-line: var(--color-line);
+  --color-line-soft: var(--color-line-soft);
+
+  --color-primary: var(--color-primary);
+  --color-primary-light: var(--color-primary-light);
+  --color-accent: var(--color-accent);
+  --color-accent-light: var(--color-accent-light);
+
+  --font-display: var(--font-zilla-slab), "Zilla Slab", Georgia, serif;
+  --font-sans: var(--font-work-sans), "Work Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --animate-fade-up: fade-up 0.6s var(--ease-out-soft) both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  animation: var(--animate-fade-up);
+}
